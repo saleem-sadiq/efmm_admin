@@ -35,8 +35,8 @@ const ModelInquiryPage = () => {
     if (error) return <div className="p-10 text-center text-red-500">Error: {error}</div>;
 
     return (
-        <div className="mt-5 px-5">
-            <p className="text-36 font-semibold text-default">Model Inquiries</p>
+        <div className="mt-4 px-4 sm:mt-5 sm:px-5">
+            <p className="text-2xl font-semibold text-default sm:text-36">Model Inquiries</p>
             <div className="mt-8">
                 <ViewData
                     columns={modelInquiryColumns}

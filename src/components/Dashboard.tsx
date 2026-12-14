@@ -142,15 +142,15 @@ const Dashboard = () => {
 
   if (loading) {
     return (
-      <div className="p-8 min-h-screen flex items-center justify-center">
+      <div className="flex min-h-screen items-center justify-center p-4 sm:p-6 lg:p-8">
         <Loader2 className="w-10 h-10 animate-spin text-default" />
       </div>
     );
   }
 
   return (
-    <div className="p-8 min-h-screen">
-      <h1 className="text-4xl mb-8 font-normal">Pending Request</h1>
+    <div className="min-h-screen p-4 sm:p-6 lg:p-8">
+      <h1 className="mb-6 text-3xl font-normal sm:mb-8 sm:text-4xl">Pending Request</h1>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 max-w-full">
         {dashboardItems.map((item, index) => (
           <RequestCard

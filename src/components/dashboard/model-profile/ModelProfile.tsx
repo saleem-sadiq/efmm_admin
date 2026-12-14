@@ -53,8 +53,8 @@ const ModelProfilePage = () => {
 
   if (loading) {
     return (
-      <div className="mt-5 px-5">
-        <p className="text-36 font-semibold text-default">Model Profile Updates</p>
+      <div className="mt-4 px-4 sm:mt-5 sm:px-5">
+        <p className="text-2xl font-semibold text-default sm:text-36">Model Profile Updates</p>
         <div className="text-center">Loading...</div>
       </div>
     );
@@ -62,8 +62,8 @@ const ModelProfilePage = () => {
 
   if (error) {
     return (
-      <div className="mt-5 px-5">
-        <p className="text-36 font-semibold text-default">Model Profile Updates</p>
+      <div className="mt-4 px-4 sm:mt-5 sm:px-5">
+        <p className="text-2xl font-semibold text-default sm:text-36">Model Profile Updates</p>
         <div className="text-center text-red-500">Error: {error}</div>
         <div className="text-center mt-4">
           <Button onClick={() => window.location.reload()}>Retry</Button>
@@ -73,8 +73,8 @@ const ModelProfilePage = () => {
   }
 
   return (
-    <div className="mt-5 px-5">
-      <p className="text-36 font-semibold text-default">Model Profile Updates</p>
+    <div className="mt-4 px-4 sm:mt-5 sm:px-5">
+      <p className="text-2xl font-semibold text-default sm:text-36">Model Profile Updates</p>
       <ViewData
         columns={modelProfileColumns}
         data={data}

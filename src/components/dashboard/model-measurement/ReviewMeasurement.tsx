@@ -78,14 +78,14 @@ export default function ReviewMeasurement({ id }: { id: string }) {
     const imageUrl = `${backendDomain}Upload/model/pending/measurementPhotos/${update.file_name}`;
 
     return (
-        <div className="mt-5 px-5">
+        <div className="mt-4 px-4 sm:mt-5 sm:px-5">
             <Link href="/admin/model-measurement" className="flex items-center gap-2 text-whitefade hover:text-white mb-6">
                 <ArrowLeft size={20} />
                 Back to list
             </Link>
 
-            <div className="max-w-4xl mx-auto bg-blackfade p-8 rounded-lg shadow-xl text-white">
-                <h2 className="text-36 font-semibold mb-8">Review Measurement Update</h2>
+            <div className="mx-auto max-w-4xl rounded-lg bg-blackfade p-4 text-white shadow-xl sm:p-8">
+                <h2 className="mb-8 text-2xl font-semibold sm:text-36">Review Measurement Update</h2>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10 border-b border-gray-700 pb-8">
                     <div className="space-y-4">
@@ -144,17 +144,17 @@ export default function ReviewMeasurement({ id }: { id: string }) {
                     <p className="mt-2 text-sm text-gray-500 break-all">URL: {imageUrl}</p>
                 </div>
 
-                <div className="flex justify-end gap-4 border-t border-gray-700 pt-8">
+                <div className="flex flex-col justify-end gap-4 border-t border-gray-700 pt-8 sm:flex-row">
                     <Button
                         variant="outline"
-                        className="bg-red-600 text-white border-none hover:bg-red-700 px-8"
+                        className="w-full bg-red-600 px-8 text-white border-none hover:bg-red-700 sm:w-auto"
                         onClick={() => setRejectOpen(true)}
                         disabled={submitting || update.status_id != 1}
                     >
                         Reject Change
                     </Button>
                     <Button
-                        className="bg-green-600 text-white hover:bg-green-700 px-8 disabled:opacity-50"
+                        className="w-full bg-green-600 px-8 text-white hover:bg-green-700 disabled:opacity-50 sm:w-auto"
                         onClick={() => handleAction(2)}
                         disabled={submitting || update.status_id != 1}
                     >

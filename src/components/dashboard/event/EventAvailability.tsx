@@ -51,9 +51,9 @@ const EventAvailabilityComponent = ({ id }: { id: string }) => {
     if (error) return <div className="text-center text-red-500 p-10 mt-10">Error: {error}</div>;
 
     return (
-        <div className="mt-5 px-5">
+        <div className="mt-4 px-4 sm:mt-5 sm:px-5">
             <div className="mb-8">
-                <p className="text-36 font-semibold text-default">Event Availability</p>
+                <p className="text-2xl font-semibold text-default sm:text-36">Event Availability</p>
                 {eventName && <p className="text-xl text-whitefade mt-2">Event: {eventName}</p>}
                 {eventDate && <p className="text-xl text-whitefade mt-2">Event Date: {eventDate}</p>}
             </div>

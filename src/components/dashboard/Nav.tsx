@@ -44,7 +44,7 @@ const Nav = () => {
   return (
     <nav
       className={cn(
-        "w-full xl:h-full xl:bg-blackfade2 mx-auto py-5 z-20 transition-colors duration-500 transition-timing-function-ease-in-out"
+        "w-full xl:h-full xl:overflow-y-auto xl:bg-blackfade2 mx-auto py-5 z-20 transition-colors duration-500 transition-timing-function-ease-in-out"
       )}
     >
       <div className="w-full flex flex-col mx-auto">
@@ -53,7 +53,7 @@ const Nav = () => {
             <MyImage src={logo.src} priority alt="logo" className="w-48 h-28" />
           </Link>
         </div>
-        <div className="w-full mx-auto px-6 text-18 font-medium hidden xl:block overflow-y-auto max-h-[70vh]">
+        <div className="w-full mx-auto px-3 2xl:px-6 text-sm 2xl:text-18 font-medium hidden xl:block">
           <div className="w-full py-4 ">
             <ul className="w-full  flex flex-col gap-2 transition-all">
               {navigation.map((nav, i) => {
@@ -73,7 +73,7 @@ const Nav = () => {
                   <div key={i}>
                     {nav.submenu ? (
                       <li
-                        className={`relative w-full transition-all duration-300 ease-in-out px-5 py-4 rounded-lg text-whitefade hover:rounded-xl hover:bg-default group flex flex-col cursor-pointer ${isActive ? "bg-default p-2" : ""
+                        className={`relative w-full transition-all duration-300 ease-in-out px-3 py-3 2xl:px-5 2xl:py-4 rounded-lg text-whitefade hover:rounded-xl hover:bg-default group flex flex-col cursor-pointer ${isActive ? "bg-default p-2" : ""
                           }`}
                         onClick={() => toggleSubmenu(i)}
                       >
@@ -114,7 +114,7 @@ const Nav = () => {
                       </li>
                     ) : (
                       <li
-                        className={`relative p-5 rounded-lg hover:rounded-xl hover:bg-default text-whitefade transition-all duration-300 ease-in-out ${isActive ? "bg-default !text-white" : ""
+                        className={`relative p-3 2xl:p-5 rounded-lg hover:rounded-xl hover:bg-default text-whitefade transition-all duration-300 ease-in-out ${isActive ? "bg-default !text-white" : ""
                           }`}
                       >
                         <Link href={nav.link} className="flex gap-2">
@@ -155,7 +155,7 @@ const Nav = () => {
           />
         </SheetTrigger>
         <SheetContent
-          className="bg-blackfade2 text-default100 px-0 py-10 outline-none border-none"
+          className="w-[85vw] max-w-sm overflow-y-auto border-none bg-blackfade2 px-0 pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pt-[calc(env(safe-area-inset-top)_+_1rem)] pb-[calc(env(safe-area-inset-bottom)_+_1rem)] text-default100 outline-none"
           side={"left"}
         >
           <SheetHeader>
@@ -168,7 +168,7 @@ const Nav = () => {
             </SheetTitle>
             <SheetDescription>
               <div
-                className="w-full py-4 px-2 overflow-y-scroll max-h-[80vh]" // Added max-height and overflow-y-scroll here
+                className="w-full px-2 py-4"
               >
                 <ul className="w-full flex flex-col gap-2">
                   {navigation.map((nav, i) => {
@@ -246,7 +246,7 @@ const Nav = () => {
                 <div
                   onClick={handleLogout}
                   className={cn(
-                    "w-[90%] cursor-pointer m-6 xl:hidden mx-auto group jellyEffect overflow-hidden flex justify-center items-center gap-4 text-[16px] font-semibold text-whitefade border-2 bordder-white px-6 py-3 bg-default ease-in rounded-full relative"
+                    "mx-auto mt-5 flex w-full max-w-[230px] cursor-pointer items-center justify-center gap-4 overflow-hidden rounded-full border-2 bordder-white bg-default px-4 py-3 text-[16px] font-semibold text-whitefade ease-in group jellyEffect relative xl:hidden"
                   )}
                 >
                   <div className="absolute -left-[100%] w-full h-12 rounded-full opacity-35 bg-red-300 group-hover:translate-x-[100%]  transition-transform group-hover:duration-1000 duration-500"></div>

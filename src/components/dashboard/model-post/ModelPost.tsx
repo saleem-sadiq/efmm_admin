@@ -47,8 +47,8 @@ const ModelPostPage = () => {
 
     if (loading) {
         return (
-            <div className="mt-5 px-5">
-                <p className="text-36 font-semibold text-default">Model Post Approvals</p>
+            <div className="mt-4 px-4 sm:mt-5 sm:px-5">
+                <p className="text-2xl font-semibold text-default sm:text-36">Model Post Approvals</p>
                 <div className="text-center py-10">Loading...</div>
             </div>
         );
@@ -56,8 +56,8 @@ const ModelPostPage = () => {
 
     if (error) {
         return (
-            <div className="mt-5 px-5">
-                <p className="text-36 font-semibold text-default">Model Post Approvals</p>
+            <div className="mt-4 px-4 sm:mt-5 sm:px-5">
+                <p className="text-2xl font-semibold text-default sm:text-36">Model Post Approvals</p>
                 <div className="text-center text-red-500 py-10">Error: {error}</div>
                 <div className="text-center">
                     <Button onClick={() => window.location.reload()}>Retry</Button>
@@ -67,8 +67,8 @@ const ModelPostPage = () => {
     }
 
     return (
-        <div className="mt-5 px-5">
-            <p className="text-36 font-semibold text-default">Model Post Approvals</p>
+        <div className="mt-4 px-4 sm:mt-5 sm:px-5">
+            <p className="text-2xl font-semibold text-default sm:text-36">Model Post Approvals</p>
             <ViewData
                 columns={modelPostColumns}
                 data={data}

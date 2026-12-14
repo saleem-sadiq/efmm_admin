@@ -168,18 +168,18 @@ const ViewData = <TData, TValue>({
   };
   return (
     <div>
-      <div className="flex items-center justify-between py-4">
+      <div className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
         <Input
           placeholder="Filter name..."
           value={(table.getColumn("name")?.getFilterValue() as string) ?? ""}
           onChange={(event) =>
             table.getColumn("name")?.setFilterValue(event.target.value)
           }
-          className="max-w-sm bg-blackfade2"
+          className="w-full max-w-sm bg-blackfade2"
         />
         {addButton && (
-          <Link href={addButton.link}>
-            <Button className="bg-blackfade2">{addButton.name}</Button>
+          <Link href={addButton.link} className="w-full sm:w-auto">
+            <Button className="w-full bg-blackfade2 sm:w-auto">{addButton.name}</Button>
           </Link>
         )}
       </div>
@@ -261,7 +261,7 @@ const ViewData = <TData, TValue>({
           if (!isDeleteDialogOpen) setDialogOpen(isOpen);
         }}
       >
-        <DialogContent className="bg-blackfade2 text-white max-w-[40rem] w-full break-words h-[40rem] overflow-y-scroll">
+        <DialogContent className="h-auto max-h-[calc(100vh_-_2rem)] w-[calc(100vw_-_2rem)] max-w-[40rem] overflow-y-auto break-words bg-blackfade2 text-white">
           <DialogHeader>
             <DialogTitle>Row Details</DialogTitle>
           </DialogHeader>

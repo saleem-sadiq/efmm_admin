@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Montserrat } from "next/font/google";
 import "../globals.css";
 import { Toaster } from "@/components/ui/sonner";
@@ -17,6 +17,12 @@ export const metadata: Metadata = {
   description: "Model Portal Interface",
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -25,28 +31,28 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${montserrat.className} bg-blackfade`} suppressHydrationWarning>
-        <div className="w-full h-screen grid grid-cols-12 overflow-hidden">
+        <div className="grid min-h-screen min-h-[100dvh] grid-cols-12 pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] xl:h-screen xl:overflow-hidden">
           {/* --- Sidebar Section --- */}
-          <div className="col-span-12 xl:col-span-3 flex items-center xl:block bg-blackfade2">
-            <div className="h-full xl:overflow-y-hidden">
+          <header className="col-span-12 flex min-w-0 items-center bg-blackfade2 pt-[env(safe-area-inset-top)] xl:col-span-3 xl:block xl:pt-0">
+            <div className="w-16 shrink-0 xl:h-full xl:w-full xl:overflow-y-hidden">
               <Nav />
             </div>
             {/* --- Mobile Header Logo --- */}
-            <div className="xl:hidden flex justify-center w-full py-4">
+            <div className="flex min-w-0 flex-1 justify-center py-3 xl:hidden">
               <MyImage
                 src={logo.src}
                 alt="EFMM logo"
                 width={1000}
                 height={1000}
-                className="w-28 h-28 object-contain"
+                className="h-16 w-40 max-w-full object-contain"
               />
             </div>
-          </div>
+          </header>
 
           {/* --- Main Content Area --- */}
-          <div className="col-span-12 xl:col-span-9 h-screen overflow-y-auto bg-blackfade text-white">
+          <main className="col-span-12 min-w-0 overflow-x-auto bg-blackfade pb-[env(safe-area-inset-bottom)] text-white xl:col-span-9 xl:h-screen xl:overflow-y-auto">
             {children}
-          </div>
+          </main>
 
           <Toaster richColors />
         </div>

@@ -193,9 +193,9 @@ export default function EditTimesheet({
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(() => submitAction("approve"))}
-        className="space-y-6 max-w-4xl mx-auto p-5 bg-blackfade text-white"
+        className="mx-auto max-w-4xl space-y-6 bg-blackfade p-4 text-white sm:p-5"
       >
-        <h2 className="text-56 font-semibold">Timesheet</h2>
+        <h2 className="text-3xl font-semibold sm:text-56">Timesheet</h2>
         {/* Name / Client */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <FormField
@@ -428,14 +428,14 @@ export default function EditTimesheet({
         />
 
         {/* Buttons */}
-        <div className="flex justify-end gap-4">
+        <div className="flex flex-col justify-end gap-4 sm:flex-row">
           <Button
-            className="bg-default"
+            className="w-full bg-default sm:w-auto"
             onClick={() => setRejectOpen(true)}
           >
             Reject
           </Button>
-          <Button type="submit" className="bg-green-700">
+          <Button type="submit" className="w-full bg-green-700 sm:w-auto">
             Approve
           </Button>
         </div>

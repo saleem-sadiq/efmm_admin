@@ -33,7 +33,7 @@ export const ActionProp: FC<ActionCellProps> = ({ prop, basePath }) => {
   const id = prop.id || prop.talent_id;
   return (
     <div className="space-x-2">
-      <Button variant="default" className="bg-black">
+      <Button variant="default" className="bg-black w-full mt-2">
         <Link href={`${basePath}${id}/edit-account`}>Review</Link>
       </Button>
     </div>

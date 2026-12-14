@@ -95,9 +95,9 @@ export default function AddEvent() {
   }
 
   return (
-    <div className="mt-5 px-5">
-      <div className="max-w-4xl mx-auto bg-blackfade p-8 rounded-lg shadow-xl text-white">
-        <h2 className="text-36 font-semibold mb-8">Add New Event</h2>
+    <div className="mt-4 px-4 sm:mt-5 sm:px-5">
+      <div className="mx-auto max-w-4xl rounded-lg bg-blackfade p-4 text-white shadow-xl sm:p-8">
+        <h2 className="mb-8 text-2xl font-semibold sm:text-36">Add New Event</h2>
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
@@ -340,7 +340,7 @@ export default function AddEvent() {
             <div className="flex justify-end pt-4">
               <Button
                 type="submit"
-                className="bg-white text-black hover:bg-gray-200 min-w-[150px]"
+                className="w-full min-w-[150px] bg-white text-black hover:bg-gray-200 sm:w-auto"
                 disabled={loading}
               >
                 {loading ? (

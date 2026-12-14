@@ -75,15 +75,15 @@ export default function ReviewPost({ id }: { id: string }) {
     if (!post) return <div className="text-center p-10 text-whitefade">Post not found</div>;
 
     return (
-        <div className="mt-5 px-5">
+        <div className="mt-4 px-4 sm:mt-5 sm:px-5">
             <Link href="/admin/model-post" className="flex items-center gap-2 text-whitefade hover:text-white mb-6">
                 <ArrowLeft size={20} />
                 Back to list
             </Link>
 
-            <div className="max-w-4xl mx-auto bg-blackfade p-8 rounded-lg shadow-xl text-white">
-                <div className="flex justify-between items-start mb-8">
-                    <h2 className="text-36 font-semibold">Review Model Post</h2>
+            <div className="mx-auto max-w-4xl rounded-lg bg-blackfade p-4 text-white shadow-xl sm:p-8">
+                <div className="mb-8 flex flex-col items-start gap-3 sm:flex-row sm:justify-between">
+                    <h2 className="text-2xl font-semibold sm:text-36">Review Model Post</h2>
                     <div className="flex items-center gap-3 bg-default/10 px-4 py-2 rounded-full border border-default/30">
                         <User size={18} className="text-default" />
                         <span className="font-medium">{post.firstname} {post.lastname}</span>
@@ -172,17 +172,17 @@ export default function ReviewPost({ id }: { id: string }) {
                     )}
                 </div>
 
-                <div className="flex justify-end gap-4 border-t border-gray-700 pt-8">
+                <div className="flex flex-col justify-end gap-4 border-t border-gray-700 pt-8 sm:flex-row">
                     <Button
                         variant="outline"
-                        className="bg-red-600 text-white border-none hover:bg-red-700 px-8"
+                        className="w-full bg-red-600 px-8 text-white border-none hover:bg-red-700 sm:w-auto"
                         onClick={() => setRejectOpen(true)}
                         disabled={submitting || post.status_id != "1"}
                     >
                         Reject Post
                     </Button>
                     <Button
-                        className="bg-green-600 text-white hover:bg-green-700 px-8 disabled:opacity-50"
+                        className="w-full bg-green-600 px-8 text-white hover:bg-green-700 disabled:opacity-50 sm:w-auto"
                         onClick={() => handleAction(2)}
                         disabled={submitting || post.status_id != "1"}
                     >

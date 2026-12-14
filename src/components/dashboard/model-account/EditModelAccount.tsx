@@ -70,9 +70,9 @@ export default function EditModelAccount({ id }: { id: string }) {
   if (!model) return <div className="text-center p-10">Model not found</div>;
 
   return (
-    <div className="mt-5 px-5">
-      <div className="max-w-4xl mx-auto bg-blackfade p-8 rounded-lg shadow-xl text-white">
-        <h2 className="text-36 font-semibold mb-8">Review Model Account</h2>
+    <div className="mt-4 px-4 sm:mt-5 sm:px-5">
+      <div className="mx-auto max-w-4xl rounded-lg bg-blackfade p-4 text-white shadow-xl sm:p-8">
+        <h2 className="mb-8 text-2xl font-semibold sm:text-36">Review Model Account</h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
           <div className="space-y-4">
@@ -127,17 +127,17 @@ export default function EditModelAccount({ id }: { id: string }) {
           </div>
         </div>
 
-        <div className="flex justify-end gap-4 border-t border-gray-700 pt-8">
+        <div className="flex flex-col justify-end gap-4 border-t border-gray-700 pt-8 sm:flex-row">
           <Button
             variant="outline"
-            className="bg-red-600 text-white border-none hover:bg-red-700 px-8"
+            className="w-full bg-red-600 px-8 text-white border-none hover:bg-red-700 sm:w-auto"
             onClick={() => setRejectOpen(true)}
             disabled={submitting}
           >
             Reject Account
           </Button>
           <Button
-            className="bg-green-600 text-white hover:bg-green-700 px-8"
+            className="w-full bg-green-600 px-8 text-white hover:bg-green-700 sm:w-auto"
             onClick={() => handleAction(2)}
             disabled={submitting}
           >
